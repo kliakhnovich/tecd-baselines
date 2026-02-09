@@ -1,0 +1,53 @@
+
+ndcg@10:
+  _target_: src.metrics.NDCG
+  k: 10
+  ignore_index: ${model.pad_token}
+ndcg@50:
+  _target_: src.metrics.NDCG
+  k: 50
+  ignore_index: ${model.pad_token}
+ndcg@200:
+  _target_: src.metrics.NDCG
+  k: 200
+  ignore_index: ${model.pad_token}
+
+recall@10:
+  _target_: src.metrics.Recall
+  k: 10
+  ignore_index: ${model.pad_token}
+recall@50:
+  _target_: src.metrics.Recall
+  k: 50
+  ignore_index: ${model.pad_token}
+recall@200:
+  _target_: src.metrics.Recall
+  k: 200
+  ignore_index: ${model.pad_token}
+
+precision@10:
+  _target_: src.metrics.Precision
+  k: 10
+  ignore_index: ${model.pad_token}
+precision@50:
+  _target_: src.metrics.Precision
+  k: 50
+  ignore_index: ${model.pad_token}
+precision@200:
+  _target_: src.metrics.Precision
+  k: 200
+  ignore_index: ${model.pad_token}
+
+
+map@10:
+  _target_: src.metrics.MAP
+  k: 10
+  ignore_index: ${model.pad_token}
+map@50:
+  _target_: src.metrics.MAP
+  k: 50
+  ignore_index: ${model.pad_token}
+map@200:
+  _target_: src.metrics.MAP
+  k: 200
+  ignore_index: ${model.pad_token}

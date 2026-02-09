@@ -1,0 +1,3 @@
+- _target_: src.utils.MetricsLoggerCallback
+  output_dir: ${output_dir}
+

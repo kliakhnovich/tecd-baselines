@@ -1,0 +1,17 @@
+_target_: src.models.ncf.NCFModel
+num_users: ${json_get:${metainfo_path},user}
+num_items: ${json_get:${metainfo_path},item}
+embedding_dim: 256
+mlp_layers: [256, 256]
+target_key: item
+pad_token: 0
+num_negatives: 1
+dropout: 0.1
+domain_dict_path: ${data_dir}/dictionaries/domain_dict.parquet
+item_domain_map_path: ${data_dir}/aux/items_encoded.parquet
+
+metrics:
+  _target_: torchmetrics.collections.MetricCollection
+  _args_:
+    - ${metrics}
+  prefix: val/

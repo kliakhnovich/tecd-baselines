@@ -1,0 +1,6 @@
+_target_: src.models.ScalableCrossEntropyLoss
+nb: 512
+bx: 512
+by: 2048
+mix: true
+ignore_index: ${model.pad_token}

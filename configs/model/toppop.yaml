@@ -1,0 +1,13 @@
+_target_: src.models.TopPopModel
+
+target_key: item
+vocab_size: ${json_get:${metainfo_path},item}
+pad_token: 0
+domain_dict_path: ${data_dir}/dictionaries/domain_dict.parquet
+item_domain_map_path: ${data_dir}/aux/items_encoded.parquet
+
+metrics:
+  _target_: torchmetrics.collections.MetricCollection
+  _args_:
+    - ${metrics}
+  prefix: val/

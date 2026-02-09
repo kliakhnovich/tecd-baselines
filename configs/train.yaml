@@ -1,0 +1,30 @@
+defaults:
+  - data: tecd
+  - model: sasrec
+  - callbacks: base
+  - optimizer: adam
+  - scheduler: cosine
+  - metrics: ranking
+  - preprocessing_setup: all_domains_positives_all_targets
+  - _self_
+
+data_dir: /workdir/data
+output_dir: /s3/experiments/
+metainfo_path: ${data_dir}/metainfo.json
+mds_path: ${data_dir}/mds
+
+skip_training: false
+save_model: false
+
+training:
+  max_duration: 4ep
+  batch_size: 100
+  max_len: 500
+  eval_interval: 10ep
+  device: gpu
+  seed: 42
+  precision: amp_bf16
+  algorithms:
+    - _target_: composer.algorithms.GradientClipping
+      clipping_type: norm
+      clipping_threshold: 1.0

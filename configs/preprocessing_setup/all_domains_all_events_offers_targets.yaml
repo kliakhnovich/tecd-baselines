@@ -1,0 +1,49 @@
+raw:
+  root_dir: /s3/data/raw
+  domains: [marketplace, retail, offers, payments]
+
+preprocessed:
+  root_dir: /s3/data/preprocessed
+  parquet_compression: zstd
+
+polars:
+  num_threads: 8
+  chunk_size: 100000
+
+splits:
+  start_day: 0         # start of train period
+  end_day: 1291        # end of train period (inclusive)
+  val_days: 7          # length of validation period
+  test_days: 7         # length of test period
+  gap_days: 1          # gap between periods (to prevent data leakage)
+
+encoding:
+  pad:
+    token: 0
+    name: __PAD__
+  unk:
+    token: 1
+    name: __UNK__
+  start_index: 2
+
+sequences:
+  min_len: 2
+  max_len: 500
+  mds:
+    enabled: true
+    compression: zstd:5
+    hashes: [sha1, xxh3_64]
+    size_limit_mb: 256
+    user_batch_size: 100000
+
+drop:
+  # Filters for train/val_gap sequences (events used as model input)
+  train_action: [__UNK__]
+  train_domain: []
+  train_item: [__UNK__]
+  train_brand: []
+  # Filters for val/test targets (events used for metric calculation)
+  target_action: [__UNK__, view]
+  target_domain: [__UNK__, marketplace, retail, payments]
+  target_item: [__UNK__]
+  target_brand: [__UNK__]

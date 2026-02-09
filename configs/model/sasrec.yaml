@@ -1,0 +1,54 @@
+defaults:
+  - loss: scalable_ce
+
+_target_: src.models.SASRecModel
+
+target_key: item
+d_model: 256
+d_embedding: 64
+nhead: 4
+num_layers: 4
+dropout: 0.1
+max_len: ${training.max_len}
+pad_token: 0
+domain_dict_path: ${data_dir}/dictionaries/domain_dict.parquet
+item_domain_map_path: ${data_dir}/aux/items_encoded.parquet
+
+embedding_fusion:
+  _target_: src.models.EmbeddingFusion
+  fusion_method: sum
+  embeddings:
+    item:
+      _target_: src.models.TokenEmbedding
+      num_embeddings: ${json_get:${metainfo_path},item}
+      embedding_dim: ${model.d_embedding}
+      pad_token: ${model.pad_token}
+      pretrained_path: null
+      freeze: false
+    brand:
+      _target_: src.models.TokenEmbedding
+      num_embeddings: ${json_get:${metainfo_path},brand}
+      embedding_dim: ${model.d_embedding}
+      pad_token: ${model.pad_token}
+      pretrained_path: null
+      freeze: false
+    action:
+      _target_: src.models.TokenEmbedding
+      num_embeddings: ${json_get:${metainfo_path},action}
+      embedding_dim: ${model.d_embedding}
+      pad_token: ${model.pad_token}
+      pretrained_path: null
+      freeze: false
+    domain:
+      _target_: src.models.TokenEmbedding
+      num_embeddings: ${json_get:${metainfo_path},domain}
+      embedding_dim: ${model.d_embedding}
+      pad_token: ${model.pad_token}
+      pretrained_path: null
+      freeze: false
+
+metrics:
+  _target_: torchmetrics.collections.MetricCollection
+  _args_:
+    - ${metrics}
+  prefix: val/

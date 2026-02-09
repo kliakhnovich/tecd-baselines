@@ -1,0 +1,21 @@
+num_workers: 8
+
+train:
+  _target_: streaming.StreamingDataset
+  local: ${mds_path}/train
+  shuffle: true
+  shuffle_algo: py1s
+  batch_size: ${training.batch_size}
+
+val:
+  _target_: streaming.StreamingDataset
+  local: ${mds_path}/val
+  shuffle: false
+  batch_size: ${training.batch_size}
+
+test:
+  test:
+    _target_: streaming.StreamingDataset
+    local: ${mds_path}/test
+    shuffle: false
+    batch_size: ${training.batch_size}

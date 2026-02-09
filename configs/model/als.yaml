@@ -1,0 +1,18 @@
+_target_: src.models.ImplicitALSModel
+target_key: item
+num_users: ${json_get:${metainfo_path},user}
+num_items: ${json_get:${metainfo_path},item}
+embedding_dim: 256
+num_steps: 20
+reg: 0.001
+alpha: 1.0
+pad_token: 0
+domain_dict_path: ${data_dir}/dictionaries/domain_dict.parquet
+item_domain_map_path: ${data_dir}/aux/items_encoded.parquet
+
+metrics:
+  _target_: torchmetrics.collections.MetricCollection
+  _args_:
+    - ${metrics}
+  prefix: val/
+

@@ -1,0 +1,5 @@
+_target_: composer.optim.CosineAnnealingWithWarmupScheduler
+t_warmup: 0.1dur
+t_max: ${training.max_duration}
+alpha_f: 0.0
+
